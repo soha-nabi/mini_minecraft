@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -14,6 +15,18 @@ from app.api import simulation, websocket, worlds
 from app.services.world_service import world_manager
 
 START_TIME = time.time()
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+CORS_ORIGINS_RAW = os.getenv("CORS_ORIGINS", "*")
+
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+if CORS_ORIGINS_RAW and CORS_ORIGINS_RAW != "*":
+    for origin in CORS_ORIGINS_RAW.split(","):
+        trimmed = origin.strip()
+        if trimmed and trimmed not in allowed_origins:
+            allowed_origins.append(trimmed)
 
 
 @asynccontextmanager
@@ -34,10 +47,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=["*"] if CORS_ORIGINS_RAW == "*" else allowed_origins,
+    allow_origin_regex=r"https?://.*" if CORS_ORIGINS_RAW == "*" else None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
