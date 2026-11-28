@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <polygon points="32,8 58,22 32,36 6,22" fill="#63b868" stroke="#1e293b" stroke-width="2"/>
-  <polygon points="6,22 32,36 32,48 6,34" fill="#6e533e" stroke="#1e293b" stroke-width="2"/>
-  <polygon points="58,22 32,36 32,48 58,34" fill="#523c2c" stroke="#1e293b" stroke-width="2"/>
-  <polygon points="32,14 44,21 32,28 20,21" fill="#f59e0b" opacity="0.9"/>
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M24 4L42 14V34L24 44L6 34V14L24 4Z" fill="url(#soha_cube_grad)" stroke="#10b981" stroke-width="2"/>
+  <path d="M24 4L42 14L24 24L6 14L24 4Z" fill="#34d399" fill-opacity="0.35"/>
+  <path d="M6 14L24 24V44L6 34V14Z" fill="#059669" fill-opacity="0.45"/>
+  <path d="M24 24L42 14V34L24 44V24Z" fill="#047857" fill-opacity="0.55"/>
+  <text x="24" y="30" text-anchor="middle" font-family="monospace" font-weight="900" font-size="20" fill="#fbbf24" stroke="#0f172a" stroke-width="1">S</text>
+  <defs>
+    <linearGradient id="soha_cube_grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f59e0b"/>
+      <stop offset="0.5" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
 </svg>

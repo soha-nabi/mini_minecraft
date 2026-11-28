@@ -26,6 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { CRAFTING_RECIPES, useSandboxStore } from '../../hooks/useSandboxStore';
+import { SohaLogo } from '../ui/SohaLogo';
 import type { ItemType } from '../../types/sandbox';
 
 export function SandboxHUD() {
@@ -142,14 +143,12 @@ export function SandboxHUD() {
       {/* Top Bar: Survival Island & Quest tracker button */}
       <div className="flex items-start justify-between">
         <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-2.5 backdrop-blur-md shadow-2xl">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-amber-500 text-slate-950 font-black text-sm shadow">
-            SW
-          </div>
+          <SohaLogo size="md" />
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-sm font-extrabold text-white tracking-wide uppercase">{currentWorldName}</h1>
-              <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-500/30">
-                Survival 3D
+              <span className="rounded bg-gradient-to-r from-amber-500/20 to-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-amber-300 border border-amber-500/30 tracking-wider">
+                SOHA · 3D
               </span>
               {isInShelter && (
                 <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-500/30 flex items-center gap-1">
@@ -566,6 +565,15 @@ export function SandboxHUD() {
           </div>
         </div>
       )}
+
+      {/* SOHA Game Signature Badge */}
+      <div className="pointer-events-none fixed bottom-3 right-4 z-20 flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-950/85 px-3 py-1 shadow-2xl backdrop-blur-md">
+        <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+        <span className="font-mono text-xs font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 uppercase">
+          SOHA
+        </span>
+        <span className="text-[10px] font-bold text-slate-400 tracking-wider">MINI MINECRAFT</span>
+      </div>
     </div>
   );
 }

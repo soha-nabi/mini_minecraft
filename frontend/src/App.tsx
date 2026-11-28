@@ -30,7 +30,12 @@ export function App() {
   return (
     <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-[#0e1621] text-slate-100 select-none">
       {/* Mode Switcher Pill */}
-      <div className="pointer-events-auto fixed top-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full border border-slate-700/80 bg-slate-950/90 p-1 shadow-2xl backdrop-blur-md">
+      <div className="pointer-events-auto fixed top-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/90 p-1 shadow-2xl backdrop-blur-md">
+        <div className="flex items-center gap-1 pl-2 pr-1.5 border-r border-slate-800">
+          <span className="font-mono text-[11px] font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-emerald-400 to-teal-300 uppercase">
+            SOHA
+          </span>
+        </div>
         <button
           onClick={() => setMode('3d_survival')}
           className={`flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition cursor-pointer ${

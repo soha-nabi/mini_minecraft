@@ -19,6 +19,7 @@ import {
   Wheat,
 } from 'lucide-react';
 import { useWorldStore } from '../../hooks/useWorldStore';
+import { SohaLogo } from './SohaLogo';
 
 const SPEEDS = [0.5, 1, 2, 4] as const;
 
@@ -39,10 +40,8 @@ export function TopBar() {
     return (
       <header className="pointer-events-auto relative z-20 flex items-center justify-between border-b border-slate-700/60 bg-slate-900/90 px-4 py-2.5 backdrop-blur-md shadow-lg">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-amber-500 shadow-inner">
-            <span className="text-sm font-black tracking-tight text-slate-950">SW</span>
-          </div>
-          <span className="text-sm font-bold text-slate-200">SYNTHETIC WORLD</span>
+          <SohaLogo size="sm" />
+          <span className="text-sm font-bold text-slate-200">SOHA · SYNTHETIC WORLD</span>
         </div>
         <div className="text-xs text-amber-300">Connecting to civilization...</div>
       </header>
@@ -71,13 +70,11 @@ export function TopBar() {
     <header className="pointer-events-auto relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/60 bg-slate-900/90 px-4 py-2.5 backdrop-blur-md shadow-lg">
       {/* Left: Brand & World Title */}
       <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-amber-500 shadow-inner">
-          <span className="text-sm font-black tracking-tight text-slate-950">SW</span>
-        </div>
+        <SohaLogo size="sm" />
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-sm font-bold tracking-wide text-slate-100">
-              {world.name.toUpperCase()}
+              SOHA · {world.name.toUpperCase()}
             </h1>
             <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300 border border-emerald-500/30">
               v0.1
