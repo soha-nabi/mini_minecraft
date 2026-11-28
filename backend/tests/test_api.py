@@ -61,3 +61,30 @@ async def test_world_action_and_export_import_roundtrip() -> None:
         assert import_res.status_code == 200
         assert import_res.json()["id"] == "eden-imported"
         assert import_res.json()["environment"]["weather"] == "rain"
+
+
+@pytest.mark.anyio
+async def test_health_checkpoint_get_and_head() -> None:
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
+        # GET /health
+        res_get = await client.get("/health")
+        assert res_get.status_code == 200
+        data = res_get.json()
+        assert data["status"] == "healthy"
+        assert data["service"] == "synthetic-world-backend"
+        assert "uptime_seconds" in data
+        assert "timestamp" in data
+        assert "active_worlds_count" in data
+
+        # HEAD /health (used by uptime monitors & cron jobs)
+        res_head = await client.head("/health")
+        assert res_head.status_code == 200
+
+        # GET /ping & HEAD /ping
+        res_ping = await client.get("/ping")
+        assert res_ping.status_code == 200
+        assert res_ping.json() == {"ping": "pong"}
+
+        res_ping_head = await client.head("/ping")
+        assert res_ping_head.status_code == 200

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import time
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -10,6 +12,8 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from app.api import simulation, websocket, worlds
 from app.services.world_service import world_manager
+
+START_TIME = time.time()
 
 
 @asynccontextmanager
@@ -75,6 +79,27 @@ async def favicon() -> RedirectResponse:
     return RedirectResponse(url="/docs")
 
 
-@app.get("/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok", "version": "0.1.0"}
+@app.api_route("/health", methods=["GET", "HEAD"])
+async def health() -> dict[str, object]:
+    """Health checkpoint endpoint for cron jobs (e.g. UptimeRobot, cron-job.org, Render) to keep server warm."""
+    uptime = time.time() - START_TIME
+    try:
+        active_worlds = world_manager.list_worlds()
+        worlds_count = len(active_worlds)
+    except Exception:
+        worlds_count = 0
+
+    return {
+        "status": "healthy",
+        "service": "synthetic-world-backend",
+        "version": "0.1.0",
+        "uptime_seconds": round(uptime, 2),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "active_worlds_count": worlds_count,
+    }
+
+
+@app.api_route("/ping", methods=["GET", "HEAD"])
+async def ping() -> dict[str, str]:
+    """Lightweight ping endpoint returning pong."""
+    return {"ping": "pong"}
