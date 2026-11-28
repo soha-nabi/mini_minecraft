@@ -1,156 +1,306 @@
-# WORLD
-### Not just a world to explore. A world that's yours to create.
+# SYNTHETIC WORLD
 
 <p align="center">
-  <strong>BUILD. EXPLORE. CRAFT. SURVIVE. REPEAT.</strong>
+  <strong>A PROCEDURAL 3D VOXEL SURVIVAL SANDBOX</strong>
 </p>
 
 <p align="center">
-  A personal 3D voxel survival sandbox inspired by the freedom of Minecraft, with procedural worlds, survival mechanics, crafting, building and AI-powered inhabitants.
+  <em>Build your world. Shape your environment. Survive your creation.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ENGINE-Three.js-black?style=for-the-badge&logo=threedotjs" alt="Three.js" />
+  <img src="https://img.shields.io/badge/FRAMEWORK-React-20232A?style=for-the-badge&logo=react" alt="React" />
+  <img src="https://img.shields.io/badge/LANGUAGE-TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/BUILD-Vite-646CFF?style=for-the-badge&logo=vite" alt="Vite" />
+  <img src="https://img.shields.io/badge/STORAGE-IndexedDB-orange?style=for-the-badge" alt="IndexedDB" />
+</p>
+
+<p align="center">
+  <strong>EXPLORE · HARVEST · CRAFT · BUILD · SURVIVE</strong>
 </p>
 
 ---
 
-## 🎮 WHAT IF YOU COULD BUILD YOUR OWN WORLD?
+## OVERVIEW
 
-It started with a completely different idea.
+**Synthetic World** is an interactive, first-person 3D voxel survival sandbox built around procedural terrain generation, real-time environmental simulation, resource management, crafting, construction and persistent world states.
 
-I was supposed to be working on a technical RAG-based AI project. Then came the GTA 6 hype, a random thought, and one question:
+Inspired by the creative freedom of sandbox games, the project explores how a procedurally generated environment can become a fully interactive world rather than a static simulation.
 
-**"Why not build a game myself?"**
+Players can explore generated landscapes, mine resources, construct structures, cultivate crops, manage survival attributes, encounter hostile entities and interact with inhabitants.
 
-Well... that little distraction turned into SYNTHETIC WORLD.
+The objective is simple:
 
-What started as an experiment became a playable 3D survival sandbox where I can explore, mine, craft, build, farm and create my own little universe.
-
-And honestly? I'm a little too obsessed with it now.
+**Create a world that players don't just explore, but actively shape and inhabit.**
 
 ---
 
-## ✨ THE WORLD IS YOURS
+## GAMEPLAY
 
-Synthetic World is designed around one simple idea:
+### Core Gameplay Loop
 
-**You shouldn't just watch a world evolve. You should be able to live in it.**
+```text
+       PROCEDURAL WORLD
+              |
+              v
+          EXPLORATION
+              |
+              v
+       RESOURCE COLLECTION
+              |
+              v
+       CRAFTING & PROGRESSION
+              |
+              v
+       CONSTRUCTION & FARMING
+              |
+              v
+       SURVIVAL & INTERACTION
+              |
+              v
+        WORLD DEVELOPMENT
+              |
+              +------> CONTINUE EXPLORING
+```
 
-### 🗺️ Explore a Procedural Voxel Island
+### 01. Procedural World Generation
 
-- Discover procedurally generated terrain.
-- Explore forests, hills, beaches and underground areas.
-- Discover natural resources and hidden materials.
-- Experience an atmospheric day-and-night cycle.
-- Navigate a fully 3D environment.
+Worlds are generated through a procedural voxel terrain system designed to create explorable environments.
 
-### ⛏️ Mine. Collect. Create.
+- Procedurally generated islands and terrain.
+- Height variations, rolling hills and natural elevation.
+- Grass, dirt, stone and sandy terrain layers.
+- Oak and pine tree generation.
+- Log and foliage placement.
+- Surrounding water and coastal environments.
+- Resource distribution across the terrain.
+- Dynamic day-and-night progression.
 
-- Break blocks and collect resources.
-- Mine stone and underground ores.
-- Harvest wood, leaves and other materials.
+### 02. Real-Time 3D Interaction
+
+The environment is designed for direct player interaction through a first-person control system.
+
+- WASD-based movement.
+- Mouse-driven camera orientation.
+- Jumping, sprinting and gravity.
+- Voxel collision handling.
+- Block targeting and interaction.
+- Mining and resource collection.
+- Block placement and world modification.
+- Real-time environmental feedback.
+
+### 03. Resource & Inventory Management
+
+The resource system connects exploration, mining, crafting and progression.
+
+- Mine terrain and collect materials.
+- Harvest wood, stone and ores.
 - Collect floating resource drops.
-- Build your own inventory of materials.
+- Manage inventory slots and equipment.
+- Track tool durability.
+- Unlock more advanced crafting possibilities.
+- Use resources to construct and expand settlements.
 
-### 🏡 Build Your Own Universe
+### 04. Construction System
 
-- Place and remove blocks.
-- Construct walls, roofs, doors and shelters.
+A modular building system allows players to modify the environment and construct custom structures.
+
+- Place and remove voxel blocks.
+- Construct walls, floors, roofs and shelters.
+- Place doors, glass and wooden structures.
 - Rotate structures before placement.
-- Preview building positions before placing them.
-- Create farms, homes and custom structures.
-- Use torches to illuminate your surroundings.
+- Preview placement validity through a visual ghost system.
+- Use torches for illumination.
+- Persist constructed structures across saved sessions.
 
-### ⚒️ Crafting & Progression
+### 05. Crafting & Progression
+
+Crafting introduces a progression layer that connects collected materials with new capabilities.
 
 - Craft wooden and stone tools.
 - Create crafting tables and furnaces.
-- Upgrade your equipment.
-- Manage tool durability.
-- Turn harvested crops into food.
+- Craft axes, pickaxes, hoes and weapons.
+- Manage equipment durability.
+- Process resources into usable materials.
+- Unlock survival and construction capabilities.
 
-### 🌱 Farming & Survival
+### 06. Farming & Survival Simulation
 
-- Till soil and plant seeds.
-- Watch crops grow through multiple stages.
+Survival mechanics introduce resource dependencies and environmental challenges.
+
+- Till soil and prepare farmland.
+- Plant seeds and track crop growth stages.
 - Harvest wheat and collect seeds.
-- Manage hunger, health and hydration.
-- Find food and water.
-- Survive the changing environment.
+- Prepare food through crafting.
+- Manage health, hunger and hydration.
+- Consume food and water to maintain survival.
+- Experience starvation and dehydration effects.
 
-### 🌙 Survive the Night
+### 07. Environmental Threats & Combat
 
-- Experience changing environmental conditions.
-- Encounter hostile creatures after dark.
-- Defend yourself with weapons.
-- Build shelters for protection.
-- Fight, survive and respawn when things go wrong.
+The environment introduces hostile entities and survival challenges.
 
-### 🤖 Meet the Inhabitants
+- Day-and-night environmental transitions.
+- Hostile creature spawning during nighttime.
+- Combat through equipped weapons.
+- Resource drops from defeated creatures.
+- Shelter detection and protection mechanics.
+- Respawn and player recovery systems.
 
-The island isn't meant to be empty.
+### 08. Interactive Inhabitants
 
-Meet characters such as Alden, Elara and Finn.
+Synthetic World also explores the concept of populated environments.
 
-- Interact with inhabitants.
-- Exchange gifts.
-- Develop trust and relationships.
-- Explore the possibilities of AI-powered characters.
+Meet inhabitants such as **Alden, Elara and Finn**.
 
-### 🎯 Missions & Challenges
+Current interaction capabilities include:
 
-Your world comes with objectives that encourage exploration and progression.
+- Character interaction.
+- Gift exchange.
+- Trust and relationship progression.
+- Character movement and wandering.
 
-- Gather resources.
-- Craft equipment.
-- Mine materials.
-- Construct shelters.
-- Farm crops.
-- Survive the night.
+The broader direction is to evolve these inhabitants into more autonomous entities with individual goals, memory, relationships and decision-making capabilities.
 
-Complete objectives and earn civilization points.
+### 09. Missions & Objectives
 
----
+An objective system provides structured progression alongside open-ended gameplay.
 
-## 🕹️ CONTROLS
+Players can complete activities involving:
 
-| Action | Control |
-|---|---|
-| Move | `W A S D` |
-| Sprint | `SHIFT` |
-| Jump | `SPACE` |
-| Look Around | Mouse |
-| Mine / Attack | Left Click |
-| Place / Build | Right Click |
-| Rotate Structure | `R` |
-| Interact / Drink | `E` |
-| Eat Food | `F` |
-| Crafting | `C` |
-| Inventory | `I` |
-| Missions | `M` |
-| Hotbar | `1–9` |
-| Unlock Mouse | `ESC` |
+- Resource collection.
+- Tool crafting.
+- Mining and exploration.
+- Shelter construction.
+- Farming and harvesting.
+- Nighttime survival.
+
+Mission progress contributes to the world's progression system.
 
 ---
 
-## 🧰 TECH STACK
+## TECHNICAL ARCHITECTURE
 
-| Technology | Purpose |
+Synthetic World follows a modular architecture that separates rendering, world generation, gameplay simulation, state management and persistence.
+
+### System Architecture
+
+```text
+                  SYNTHETIC WORLD
+                         |
+          +--------------+--------------+
+          |              |              |
+          v              v              v
+     PRESENTATION    GAME SYSTEMS    PERSISTENCE
+          |              |              |
+          v              v              v
+      React UI       World Engine    IndexedDB
+          |              |              |
+          v              v              v
+      Sandbox HUD   World Generator   Save / Load
+          |              |              |
+          v              v              v
+     Player Input    Voxel Terrain    World State
+          |              |              |
+          +--------------+--------------+
+                         |
+                         v
+                 THREE.JS RENDERER
+                         |
+                         v
+                 INTERACTIVE WORLD
+```
+
+### Core Engineering Components
+
+| Component | Responsibility |
 |---|---|
-| React | User interface |
-| TypeScript | Application and game logic |
-| Three.js | 3D rendering |
-| Vite | Development and build tooling |
+| WorldGenerator3D | Procedural terrain and environment generation |
+| GameEngine3D | Core gameplay simulation and interactions |
+| SandboxCanvas | Three.js rendering and player environment |
+| SandboxHUD | Gameplay interface and player feedback |
+| useSandboxStore | Shared gameplay state management |
+| storage | Local world persistence |
+| sandbox | Shared game definitions and data structures |
+
+### Engineering Focus
+
+The project brings together several core areas of software and game engineering:
+
+- Procedural generation and spatial world representation.
+- Real-time rendering through Three.js.
+- First-person movement and collision systems.
+- Interactive voxel manipulation.
+- Game-state and inventory management.
+- Environmental and survival simulation.
+- Persistent storage and world restoration.
+- Modular frontend architecture.
+
+---
+
+## TECHNOLOGY STACK
+
+| Technology | Role |
+|---|---|
+| React | Component-driven user interface |
+| TypeScript | Type-safe application and game logic |
+| Three.js | Real-time 3D rendering |
+| Vite | Development server and production bundling |
 | IndexedDB | Persistent local world storage |
+| JavaScript | Runtime application logic |
+| CSS | Interface styling and visual presentation |
 
-The project uses a modular architecture to keep rendering, world generation, simulation, game state and interface components organized independently.
+### Why This Stack?
+
+**React + TypeScript**
+
+Provides a structured interface layer and type-safe development environment for managing game UI, player interactions and shared application state.
+
+**Three.js**
+
+Powers the 3D environment, rendering pipeline, camera, lighting and visual representation of the voxel world.
+
+**Vite**
+
+Provides a fast development workflow and optimized production build pipeline.
+
+**IndexedDB**
+
+Enables local persistence of named worlds and their associated gameplay data without requiring a remote database for the current single-player implementation.
 
 ---
 
-## 🏗️ PROJECT STRUCTURE
+## WORLD PERSISTENCE
+
+World persistence is a central part of the experience.
+
+Synthetic World supports multiple named worlds, allowing players to create, save, reload and manage separate environments.
+
+The save system is designed to preserve:
+
+| Data | Persistence |
+|---|---|
+| Player position and orientation | Supported |
+| Inventory and equipment durability | Supported |
+| Modified terrain and structures | Supported |
+| Player survival statistics | Supported |
+| Mission progress | Supported |
+| Day-and-night progression | Supported |
+
+The objective is to ensure that a world remains continuous between gameplay sessions.
+
+---
+
+## PROJECT STRUCTURE
 
 ```text
 synthetic-world/
 │
 ├── frontend/
+│   │
 │   └── src/
+│       │
 │       ├── components/
 │       │   └── sandbox/
 │       │       ├── SandboxCanvas.tsx
@@ -170,17 +320,18 @@ synthetic-world/
 └── README.md
 ```
 
-*Note: Adjust this structure to match the current repository layout.*
+*This is the documented project structure; update it if the repository's current implementation differs.*
 
 ---
 
-## 🚀 GETTING STARTED
+## GETTING STARTED
 
 ### Prerequisites
 
 - Node.js
 - npm
-- A modern browser with WebGL support
+- Modern browser with WebGL support
+- Git
 
 ### Installation
 
@@ -188,20 +339,20 @@ synthetic-world/
 # Clone the repository
 git clone YOUR_REPOSITORY_URL
 
-# Navigate into the project
+# Navigate to the project
 cd synthetic-world
 
-# Navigate into frontend
+# Navigate to the frontend
 cd frontend
 
 # Install dependencies
 npm install
 
-# Start development server
+# Start the development server
 npm run dev
 ```
 
-Open the local development URL displayed by Vite.
+Open the local URL provided by Vite.
 
 ### Production Build
 
@@ -211,81 +362,130 @@ npm run build
 
 ---
 
-## 💾 YOUR WORLDS. YOUR RULES.
+## CONTROLS
 
-Synthetic World supports multiple named worlds and local persistence.
-
-The current save system is designed to preserve:
-
-- Player position and orientation.
-- Inventory and equipment durability.
-- Modified blocks and constructed structures.
-- Survival statistics.
-- Mission progress.
-- Day-and-night progression.
-
-Create different worlds, experiment with different builds and return to your own creations.
+| Action | Input |
+|---|---|
+| Move | W / A / S / D |
+| Sprint | Shift |
+| Jump | Space |
+| Look Around | Mouse |
+| Mine / Attack | Left Click |
+| Place / Build | Right Click |
+| Rotate Structure | R |
+| Interact / Drink | E |
+| Eat Food | F |
+| Crafting | C |
+| Inventory | I |
+| Missions | M |
+| Hotbar Selection | 1–9 |
+| Unlock Cursor | Esc |
 
 ---
 
-## 🛣️ THE ROAD AHEAD
+## DEVELOPMENT ROADMAP
 
-This is an evolving project. There's a lot more I want to explore.
+Synthetic World is an evolving project. The roadmap focuses on expanding the simulation beyond conventional survival mechanics.
 
-| Version | Planned direction |
+| Version | Development Direction |
 |---|---|
-| 0.1 | Initial 3D survival sandbox |
+| 0.1 | Initial 3D voxel survival environment |
 | 0.2 | Building, crafting, farming and persistence |
-| 0.3 | Wildlife and intelligent inhabitants |
-| 0.4 | Evolving civilizations and ecosystems |
-| 0.5 | Expanded exploration and world events |
-| 0.6 | Multiplayer and shared worlds |
+| 0.3 | Expanded wildlife and intelligent inhabitants |
+| 0.4 | Autonomous civilizations and evolving ecosystems |
+| 0.5 | Expanded exploration and dynamic world events |
+| 0.6 | Multiplayer and shared environments |
 | 1.0 | A richer, connected synthetic universe |
 
-Future features are planned, not all implemented yet.
+*Roadmap items represent planned development, not necessarily implemented functionality.*
+
+### Future Research & Development
+
+Areas of exploration include:
+
+**Autonomous Inhabitants**
+- Independent character goals.
+- Memory and relationship systems.
+- Dynamic dialogue and contextual interactions.
+- Autonomous resource gathering.
+- Character schedules and routines.
+
+**Living Environments**
+- Wildlife ecosystems.
+- Resource cycles.
+- Dynamic environmental events.
+- Player-independent world activity.
+- Settlements that develop over time.
+
+**Expanded Gameplay**
+- New biomes and terrain types.
+- More advanced resource progression.
+- Additional survival mechanics.
+- Larger exploration environments.
+- Multiplayer world synchronization.
 
 ---
 
-## 🧪 THE EXPERIMENT BEHIND THE GAME
+## ENGINEERING VALIDATION
 
-Beyond making a game, Synthetic World is my way of exploring:
+The development process includes testing of core gameplay systems and persistence behavior.
 
-- Procedural world generation.
-- Real-time 3D rendering.
-- Game physics and collision systems.
-- Simulation and autonomous behaviour.
-- Persistent game-state management.
-- AI-powered character interactions.
+The reported automated engine and storage test checklist covers:
 
-I'm especially interested in exploring how artificial inhabitants could make independent decisions, develop relationships and contribute to a world that continues evolving.
+- World save and reload behavior.
+- Player movement and collision handling.
+- Mining and inventory collection.
+- Crafting and durability updates.
+- Persistence of modified blocks.
+- Farming growth and harvesting.
+- Nighttime creature spawning and combat.
+- Death and respawn behavior.
+- Isolation between multiple saved worlds.
+
+These checks are intended to validate the underlying game systems. Browser-level performance, compatibility and end-to-end gameplay testing remain separate validation concerns.
 
 ---
 
-## 💜 A LITTLE NOTE
+## THE IDEA BEHIND SYNTHETIC WORLD
 
-This project wasn't on my original to-do list.
+This project started with a completely different intention.
 
-I wanted to build a RAG project. I got distracted. I started experimenting with 3D development, learned things I hadn't planned to learn, and somehow ended up building my own little Minecraft-inspired world.
+I was supposed to be building a technical RAG-based AI project. Then came the GTA 6 hype, a random thought, and an unexpected decision:
 
-And the first person who got genuinely excited about playing it?
+**Why not build a game myself?**
 
-My brother.
+That thought turned into an experiment with Three.js, procedural generation, physics, rendering, game mechanics and world persistence.
 
-That made the whole thing even more fun.
+What started as curiosity became a playable environment where I could explore, mine, build, farm and create my own little universe.
 
-**Sometimes the best things you build are the things you never planned to build.**
+It also became an opportunity to experiment with systems I hadn't originally planned to work on.
+
+And the first person who genuinely got excited about playing it was my brother.
+
+That made the project even more special.
+
+The RAG project is still waiting.
 
 ---
 
 <p align="center">
-  <h3>WELCOME TO SYNTHETIC WORLD.</h3>
-  <strong>Your world. Your imagination. Your rules.</strong>
+  <strong>WELCOME TO SYNTHETIC WORLD</strong>
 </p>
 
 <p align="center">
-  Built with curiosity, code, and a slightly unhealthy amount of enthusiasm. 
+  <em>Your world. Your imagination. Your rules.</em>
+</p>
+
+<p align="center">
+  Built through experimentation, engineering and a curiosity for creating interactive worlds.
 </p>
 
 ---
 
-⭐ If you find this project interesting, consider starring the repository and following its development!</p>
+<p align="center">
+  If you find the project interesting, consider starring the repository and following its development.
+</p>
+
+<p align="center">
+  <strong>THE WORLD IS STILL EVOLVING.</strong>
+</p>
