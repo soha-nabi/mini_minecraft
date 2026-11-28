@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="68" viewBox="0 0 64 68">
+  <ellipse cx="32" cy="51" rx="16" ry="8" fill="#1e293b" opacity="0.24"/>
+  <!-- Stone well base -->
+  <ellipse cx="32" cy="49" rx="12" ry="6.5" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>
+  <path d="M20,42 L20,49 A12,6.5 0 0,0 44,49 L44,42 Z" fill="#7c8b9c" stroke="#334155" stroke-width="1.2"/>
+  <ellipse cx="32" cy="42" rx="12" ry="6.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+  <ellipse cx="32" cy="42" rx="8" ry="4.2" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
+  <!-- Posts -->
+  <line x1="22" y1="24" x2="22" y2="42" stroke="#6b4423" stroke-width="2.4"/>
+  <line x1="42" y1="24" x2="42" y2="42" stroke="#6b4423" stroke-width="2.4"/>
+  <!-- Roof -->
+  <polygon points="16,27 32,15 32,27" fill="#b45309" stroke="#334155" stroke-width="1.1"/>
+  <polygon points="32,15 48,27 32,27" fill="#92400e" stroke="#334155" stroke-width="1.1"/>
+</svg>
