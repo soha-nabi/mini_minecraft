@@ -1,6 +1,14 @@
 import type { WorldActionPayload, WorldStateData } from '../types/world';
 
-const API_BASE = '/api';
+const DEFAULT_PROD_API = 'https://mini-minecraft-b88v.onrender.com';
+
+const isLocal =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+const API_BASE =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
+  (isLocal ? '/api' : DEFAULT_PROD_API);
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {

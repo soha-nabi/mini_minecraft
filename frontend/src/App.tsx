@@ -11,7 +11,7 @@ import { InspectorPanel } from './components/panels/InspectorPanel';
 import { EventLogPanel } from './components/panels/EventLogPanel';
 import { useWorldStore } from './hooks/useWorldStore';
 import { useWorldSocket } from './hooks/useWorldSocket';
-import { Box, Globe } from 'lucide-react';
+import { Box, Globe, Loader2 } from 'lucide-react';
 
 export function App() {
   const [mode, setMode] = useState<'3d_survival' | '2d_isometric'>('3d_survival');
@@ -85,8 +85,9 @@ export function App() {
 
             {loading && (
               <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm">
-                <div className="rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-medium text-slate-200 shadow-xl">
-                  Loading Eden civilization...
+                <div className="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-medium text-slate-200 shadow-xl">
+                  <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
+                  <span>Connecting to Eden server (waking up if sleeping)...</span>
                 </div>
               </div>
             )}

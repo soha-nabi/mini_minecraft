@@ -15,11 +15,18 @@ export function useWorldSocket(worldId = 'eden-001'): void {
     let disposed = false;
 
     const connect = () => {
-      // Connect directly to backend port 8000 on localhost, or fall back to proxy
-      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-      const wsUrl = isLocal
-        ? `ws://127.0.0.1:8000/ws/worlds/${worldId}`
-        : `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/ws/worlds/${worldId}`;
+      const isLocal =
+        typeof window !== 'undefined' &&
+        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+      const defaultWsBase = isLocal
+        ? 'ws://127.0.0.1:8000'
+        : 'wss://mini-minecraft-b88v.onrender.com';
+
+      const wsBase =
+        (import.meta.env.VITE_WS_URL as string | undefined) || defaultWsBase;
+
+      const wsUrl = `${wsBase}/ws/worlds/${worldId}`;
       ws = new WebSocket(wsUrl);
 
       ws.onopen = () => {
