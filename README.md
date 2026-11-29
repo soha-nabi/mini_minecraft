@@ -1,4 +1,4 @@
-# SYNTHETIC WORLD
+# MINECRAFTTTT
 
 <p align="center">
   <strong>A PROCEDURAL 3D VOXEL SURVIVAL SANDBOX</strong>
