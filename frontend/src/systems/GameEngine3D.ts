@@ -27,6 +27,25 @@ export const BLOCK_COLORS: Record<BlockType, number> = {
   roof_thatch: 0xd97706,
 };
 
+export const PLACEABLE_BLOCKS = new Set<BlockType>([
+  'grass',
+  'dirt',
+  'stone',
+  'coal_ore',
+  'iron_ore',
+  'wood_log',
+  'wood_plank',
+  'leaves',
+  'sand',
+  'glass',
+  'crafting_table',
+  'furnace',
+  'door_wood',
+  'torch',
+  'wooden_wall',
+  'roof_thatch',
+]);
+
 interface DropEntity {
   id: string;
   type: ItemType;
@@ -69,6 +88,9 @@ export class GameEngine3D {
   public placementRotation = 0; // 0, 1, 2, 3 (90-deg steps)
   private ghostMesh: THREE.Mesh;
   private ghostMaterial: THREE.MeshBasicMaterial;
+  private boxGhostGeo: THREE.BoxGeometry = new THREE.BoxGeometry(1.01, 1.01, 1.01);
+  private doorGhostGeo: THREE.BoxGeometry = new THREE.BoxGeometry(0.9, 1.95, 0.2);
+  private torchGhostGeo: THREE.BoxGeometry = new THREE.BoxGeometry(0.25, 0.7, 0.25);
 
   // Voxel meshes
   private voxelMeshGroup: THREE.Group = new THREE.Group();
@@ -119,7 +141,7 @@ export class GameEngine3D {
 
     // Initial terrain
     this.world = new WorldGenerator3D();
-    const spawnY = this.world.getHighestY(0, 0) + 2.5;
+    const spawnY = this.world.getHighestY(0, 0) + 2.0;
     this.playerPos = new THREE.Vector3(0, spawnY, 0);
     this.camera.position.copy(this.playerPos);
 
@@ -289,6 +311,7 @@ export class GameEngine3D {
         this.placementRotation = (this.placementRotation + 1) % 4;
         this.ghostMesh.rotation.y = this.placementRotation * (Math.PI / 2);
         useSandboxStore.getState().notify(`Rotation: ${this.placementRotation * 90}°`);
+        this.raycastTargetBlock();
       } else if (e.code === 'KeyI') {
         useSandboxStore.getState().toggleInventory();
       } else if (e.code === 'KeyC') {
@@ -299,8 +322,18 @@ export class GameEngine3D {
         const num = parseInt(e.code.replace('Digit', ''), 10);
         if (num >= 1 && num <= 9) {
           useSandboxStore.getState().setSelectedHotbarIndex(num - 1);
+          this.raycastTargetBlock();
         }
       }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (!this.isLocked) return;
+      const store = useSandboxStore.getState();
+      const delta = Math.sign(e.deltaY);
+      const nextIdx = (store.selectedHotbarIndex + delta + 9) % 9;
+      store.setSelectedHotbarIndex(nextIdx);
+      this.raycastTargetBlock();
     });
 
     window.addEventListener('keyup', (e) => {
@@ -353,26 +386,61 @@ export class GameEngine3D {
   private raycastTargetBlock(): void {
     const raycaster = new THREE.Raycaster();
     raycaster.setFromCamera(new THREE.Vector2(0, 0), this.camera);
-    raycaster.far = 5.5;
+    raycaster.far = 6.0;
 
     const intersections = raycaster.intersectObjects(this.voxelMeshGroup.children);
     if (intersections.length > 0) {
       const hit = intersections[0];
-      if (hit.point && hit.face) {
-        const hitNormal = hit.face.normal.clone();
-        const center = hit.point.clone().addScaledVector(hitNormal, -0.4);
-        const bx = Math.round(center.x);
-        const by = Math.round(center.y);
-        const bz = Math.round(center.z);
+      const instancedMesh = hit.object as THREE.InstancedMesh;
+      let bx: number;
+      let by: number;
+      let bz: number;
 
-        this.targetBlock = { x: bx, y: by, z: bz, normal: hitNormal };
-        this.highlightBox.position.set(bx, by, bz);
-        this.highlightBox.visible = true;
-
-        // Ghost preview update
-        this.updateGhostPreview(bx + Math.round(hitNormal.x), by + Math.round(hitNormal.y), bz + Math.round(hitNormal.z));
+      if (instancedMesh && typeof hit.instanceId === 'number' && hit.instanceId >= 0) {
+        const mat = new THREE.Matrix4();
+        instancedMesh.getMatrixAt(hit.instanceId, mat);
+        const blockPos = new THREE.Vector3().setFromMatrixPosition(mat);
+        bx = Math.round(blockPos.x);
+        by = Math.round(blockPos.y);
+        bz = Math.round(blockPos.z);
+      } else if (hit.point && hit.face) {
+        const center = hit.point.clone().addScaledVector(hit.face.normal, -0.4);
+        bx = Math.round(center.x);
+        by = Math.round(center.y);
+        bz = Math.round(center.z);
+      } else {
+        this.targetBlock = null;
+        this.highlightBox.visible = false;
+        this.ghostMesh.visible = false;
         return;
       }
+
+      // Compute dominant normal
+      let normal = new THREE.Vector3(0, 1, 0);
+      if (hit.face) {
+        const n = hit.face.normal;
+        const absX = Math.abs(n.x);
+        const absY = Math.abs(n.y);
+        const absZ = Math.abs(n.z);
+        if (absX >= absY && absX >= absZ) {
+          normal.set(Math.sign(n.x), 0, 0);
+        } else if (absY >= absX && absY >= absZ) {
+          normal.set(0, Math.sign(n.y), 0);
+        } else {
+          normal.set(0, 0, Math.sign(n.z));
+        }
+      }
+
+      this.targetBlock = { x: bx, y: by, z: bz, normal };
+      this.highlightBox.position.set(bx, by, bz);
+      this.highlightBox.visible = true;
+
+      // Update ghost preview
+      const placeX = bx + normal.x;
+      const placeY = by + normal.y;
+      const placeZ = bz + normal.z;
+      this.updateGhostPreview(placeX, placeY, placeZ);
+      return;
     }
 
     this.targetBlock = null;
@@ -380,44 +448,85 @@ export class GameEngine3D {
     this.ghostMesh.visible = false;
   }
 
+  public canPlaceBlock(placeX: number, placeY: number, placeZ: number, blockType: BlockType): boolean {
+    const halfChunk = Math.floor(WorldGenerator3D.CHUNK_SIZE / 2);
+    // 1. World bounds check
+    if (
+      placeX < -halfChunk ||
+      placeX > halfChunk ||
+      placeZ < -halfChunk ||
+      placeZ > halfChunk ||
+      placeY < 0 ||
+      placeY >= WorldGenerator3D.WORLD_HEIGHT
+    ) {
+      return false;
+    }
+
+    // 2. Multi-voxel check for door
+    const isDoor = blockType === 'door_wood';
+    if (isDoor) {
+      if (placeY + 1 >= WorldGenerator3D.WORLD_HEIGHT) return false;
+      const topOccupied = this.world.getBlock(placeX, placeY + 1, placeZ);
+      if (topOccupied !== null && topOccupied !== 'water') return false;
+    }
+
+    // 3. Occupancy check
+    const existing = this.world.getBlock(placeX, placeY, placeZ);
+    if (existing !== null && existing !== 'water') {
+      return false;
+    }
+
+    // 4. Player intersection check (solid blocks cannot intersect the player)
+    if (blockType !== 'torch') {
+      const playerBox = new THREE.Box3(
+        new THREE.Vector3(this.playerPos.x - 0.35, this.playerPos.y - 1.48, this.playerPos.z - 0.35),
+        new THREE.Vector3(this.playerPos.x + 0.35, this.playerPos.y + 0.28, this.playerPos.z + 0.35),
+      );
+
+      const placeBox = new THREE.Box3(
+        new THREE.Vector3(placeX - 0.48, placeY - 0.48, placeZ - 0.48),
+        new THREE.Vector3(placeX + 0.48, placeY + (isDoor ? 1.48 : 0.48), placeZ + 0.48),
+      );
+
+      if (playerBox.intersectsBox(placeBox)) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
   private updateGhostPreview(placeX: number, placeY: number, placeZ: number): void {
     const store = useSandboxStore.getState();
     const activeSlot = store.inventory[store.selectedHotbarIndex];
 
-    if (!activeSlot) {
+    if (!activeSlot || (!activeSlot.isBlock && !PLACEABLE_BLOCKS.has(activeSlot.type as BlockType))) {
       this.ghostMesh.visible = false;
       return;
     }
 
-    const isPlaceable =
-      activeSlot.isBlock ||
-      activeSlot.type === 'torch' ||
-      activeSlot.type === 'wheat_seeds' ||
-      activeSlot.type === 'door_wood';
+    const blockType = activeSlot.type as BlockType;
+    const isDoor = blockType === 'door_wood';
+    const isTorch = blockType === 'torch';
 
-    if (!isPlaceable) {
-      this.ghostMesh.visible = false;
-      return;
+    if (isDoor) {
+      this.ghostMesh.geometry = this.doorGhostGeo;
+      this.ghostMesh.position.set(placeX, placeY + 0.5, placeZ);
+    } else if (isTorch) {
+      this.ghostMesh.geometry = this.torchGhostGeo;
+      this.ghostMesh.position.set(placeX, placeY, placeZ);
+    } else {
+      this.ghostMesh.geometry = this.boxGhostGeo;
+      this.ghostMesh.position.set(placeX, placeY, placeZ);
     }
 
-    this.ghostMesh.position.set(placeX, placeY, placeZ);
     this.ghostMesh.rotation.y = this.placementRotation * (Math.PI / 2);
 
-    // Collision check against player
-    const playerBox = new THREE.Box3(
-      new THREE.Vector3(this.playerPos.x - 0.38, this.playerPos.y - 1.5, this.playerPos.z - 0.38),
-      new THREE.Vector3(this.playerPos.x + 0.38, this.playerPos.y + 0.3, this.playerPos.z + 0.38),
-    );
-    const placeBox = new THREE.Box3(
-      new THREE.Vector3(placeX - 0.48, placeY - 0.48, placeZ - 0.48),
-      new THREE.Vector3(placeX + 0.48, placeY + 0.48, placeZ + 0.48),
-    );
-
-    const isInsidePlayer = playerBox.intersectsBox(placeBox);
-    if (isInsidePlayer) {
-      this.ghostMaterial.color.setHex(0xef4444); // Red: invalid
-    } else {
+    const isValid = this.canPlaceBlock(placeX, placeY, placeZ, blockType);
+    if (isValid) {
       this.ghostMaterial.color.setHex(0x22c55e); // Green: valid
+    } else {
+      this.ghostMaterial.color.setHex(0xef4444); // Red: invalid
     }
     this.ghostMesh.visible = true;
   }
@@ -507,7 +616,17 @@ export class GameEngine3D {
     const removedType = this.world.removeBlock(x, y, z);
     if (!removedType) return;
 
+    // If door was removed, also remove partner door block if present
+    if (removedType === 'door_wood') {
+      if (this.world.getBlock(x, y + 1, z) === 'door_wood') {
+        this.world.removeBlock(x, y + 1, z);
+      } else if (this.world.getBlock(x, y - 1, z) === 'door_wood') {
+        this.world.removeBlock(x, y - 1, z);
+      }
+    }
+
     this.rebuildVoxelMeshes();
+    void store.saveCurrentWorld();
 
     // Consume tool durability
     if (activeSlot && activeSlot.durability !== undefined) {
@@ -603,28 +722,33 @@ export class GameEngine3D {
     }
 
     // 4. Block Placement
-    const placeX = x + Math.round(normal.x);
-    const placeY = y + Math.round(normal.y);
-    const placeZ = z + Math.round(normal.z);
+    if (!activeSlot) return;
 
-    // Player bounding box overlap prevention
-    const playerBox = new THREE.Box3(
-      new THREE.Vector3(this.playerPos.x - 0.38, this.playerPos.y - 1.5, this.playerPos.z - 0.38),
-      new THREE.Vector3(this.playerPos.x + 0.38, this.playerPos.y + 0.3, this.playerPos.z + 0.38),
-    );
-    const placedBox = new THREE.Box3(
-      new THREE.Vector3(placeX - 0.48, placeY - 0.48, placeZ - 0.48),
-      new THREE.Vector3(placeX + 0.48, placeY + 0.48, placeZ + 0.48),
-    );
-    if (playerBox.intersectsBox(placedBox)) return;
+    const blockType = activeSlot.type as BlockType;
+    const isPlaceable = activeSlot.isBlock || PLACEABLE_BLOCKS.has(blockType);
+    if (!isPlaceable) return;
 
-    if (activeSlot && (activeSlot.isBlock || activeSlot.type === 'torch' || activeSlot.type === 'door_wood')) {
-      const blockType = activeSlot.type as BlockType;
-      this.world.setBlock(placeX, placeY, placeZ, blockType);
-      store.removeItem(activeSlot.type, 1);
-      store.trackMissionProgress('build', 1);
-      this.rebuildVoxelMeshes();
+    const placeX = x + normal.x;
+    const placeY = y + normal.y;
+    const placeZ = z + normal.z;
+
+    if (!this.canPlaceBlock(placeX, placeY, placeZ, blockType)) {
+      return;
     }
+
+    if (blockType === 'door_wood') {
+      this.world.setBlock(placeX, placeY, placeZ, 'door_wood');
+      this.world.setBlock(placeX, placeY + 1, placeZ, 'door_wood');
+    } else {
+      this.world.setBlock(placeX, placeY, placeZ, blockType);
+    }
+
+    store.removeItem(activeSlot.type, 1);
+    store.trackMissionProgress('build', 1);
+    this.rebuildVoxelMeshes();
+    void store.saveCurrentWorld();
+
+    this.raycastTargetBlock();
   }
 
   public spawnFloatingDrop(type: ItemType, x: number, y: number, z: number): void {
@@ -780,7 +904,7 @@ export class GameEngine3D {
   }
 
   public respawn(): void {
-    const spawnY = this.world.getHighestY(0, 0) + 2.5;
+    const spawnY = this.world.getHighestY(0, 0) + 2.0;
     this.playerPos.set(0, spawnY, 0);
     this.playerVel.set(0, 0, 0);
     this.camera.position.copy(this.playerPos);
@@ -790,6 +914,7 @@ export class GameEngine3D {
   public loadWorld(data: FullWorldSaveData): void {
     // Restore blocks
     if (data.blocksDelta && data.blocksDelta.length > 0) {
+      this.world.blocks.clear();
       for (const [key, type] of data.blocksDelta) {
         const [x, y, z] = key.split(',').map(Number);
         if (type) {
@@ -931,7 +1056,7 @@ export class GameEngine3D {
       );
 
       if (floorBlock && floorBlock !== 'water' && !floorBlock.startsWith('wheat_crop')) {
-        this.playerPos.y = Math.floor(feetY) + 1 + 1.5;
+        this.playerPos.y = Math.floor(feetY) + 2.0;
         this.playerVel.y = 0;
         this.isGrounded = true;
       } else {

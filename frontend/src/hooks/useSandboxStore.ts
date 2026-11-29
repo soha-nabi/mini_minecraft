@@ -371,6 +371,7 @@ export interface SandboxStore {
   respawnPlayer: () => void;
 
   // Multi-world storage
+  initWorld: (engine: any) => Promise<void>;
   saveCurrentWorld: () => Promise<void>;
   loadWorldById: (id: string) => Promise<boolean>;
   createNewWorld: (name: string) => Promise<void>;
@@ -398,14 +399,14 @@ export const useSandboxStore = create<SandboxStore>((set, get) => ({
 
   inventory: [
     { id: 'start_axe', type: 'wooden_axe', count: 1, maxStack: 1, isBlock: false, name: 'Wooden Axe', durability: 50, maxDurability: 50 },
-    { id: 'start_apple', type: 'apple', count: 4, maxStack: 16, isBlock: false, name: 'Red Apple' },
-    { id: 'start_seeds', type: 'wheat_seeds', count: 6, maxStack: 64, isBlock: false, name: 'Wheat Seeds' },
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
+    { id: 'start_pick', type: 'wooden_pickaxe', count: 1, maxStack: 1, isBlock: false, name: 'Wooden Pickaxe', durability: 50, maxDurability: 50 },
+    { id: 'start_planks', type: 'wood_plank', count: 24, maxStack: 64, isBlock: true, name: 'Wooden Planks' },
+    { id: 'start_stone', type: 'stone', count: 16, maxStack: 64, isBlock: true, name: 'Stone' },
+    { id: 'start_dirt', type: 'dirt', count: 16, maxStack: 64, isBlock: true, name: 'Dirt' },
+    { id: 'start_torch', type: 'torch', count: 8, maxStack: 64, isBlock: true, name: 'Torches' },
+    { id: 'start_door', type: 'door_wood', count: 2, maxStack: 16, isBlock: true, name: 'Wooden Door' },
+    { id: 'start_apple', type: 'apple', count: 6, maxStack: 16, isBlock: false, name: 'Red Apple' },
+    { id: 'start_seeds', type: 'wheat_seeds', count: 8, maxStack: 64, isBlock: false, name: 'Wheat Seeds' },
     ...Array<InventoryItem | null>(18).fill(null),
   ],
   selectedHotbarIndex: 0,
@@ -570,16 +571,32 @@ export const useSandboxStore = create<SandboxStore>((set, get) => ({
   removeItem: (type, count = 1) => {
     let toRemove = count;
     const inv = [...get().inventory];
-    for (let i = inv.length - 1; i >= 0; i--) {
-      const slot = inv[i];
-      if (slot && slot.type === type) {
-        const take = Math.min(toRemove, slot.count);
-        slot.count -= take;
-        toRemove -= take;
-        if (slot.count <= 0) inv[i] = null;
-        if (toRemove <= 0) break;
+    const activeIdx = get().selectedHotbarIndex;
+    const activeSlot = inv[activeIdx];
+
+    // Prioritize active hotbar slot if it matches
+    if (activeSlot && activeSlot.type === type) {
+      const take = Math.min(toRemove, activeSlot.count);
+      activeSlot.count -= take;
+      toRemove -= take;
+      if (activeSlot.count <= 0) {
+        inv[activeIdx] = null;
       }
     }
+
+    if (toRemove > 0) {
+      for (let i = inv.length - 1; i >= 0; i--) {
+        const slot = inv[i];
+        if (slot && slot.type === type) {
+          const take = Math.min(toRemove, slot.count);
+          slot.count -= take;
+          toRemove -= take;
+          if (slot.count <= 0) inv[i] = null;
+          if (toRemove <= 0) break;
+        }
+      }
+    }
+
     if (toRemove <= 0) {
       set({ inventory: inv });
       return true;
@@ -857,5 +874,38 @@ export const useSandboxStore = create<SandboxStore>((set, get) => ({
   refreshSavedWorlds: async () => {
     const list = await WorldStorage.listWorlds();
     set({ savedWorldsList: list });
+  },
+
+  initWorld: async (engine: any) => {
+    try {
+      await get().refreshSavedWorlds();
+      const worlds = await WorldStorage.listWorlds();
+      if (worlds.length > 0) {
+        const lastWorld = worlds[0];
+        const data = await WorldStorage.loadWorld(lastWorld.id);
+        if (data) {
+          set({
+            currentWorldId: data.metadata.id,
+            currentWorldName: data.metadata.name,
+            stats: data.player.stats,
+            inventory: data.player.inventory,
+            selectedHotbarIndex: data.player.selectedHotbarIndex,
+            dayTime: data.environment.dayTime,
+            dayCount: data.environment.dayCount,
+            inhabitants: data.inhabitants,
+            missions: data.missions,
+            civilizationScore: data.civilizationScore,
+          });
+          if (engine && engine.loadWorld) {
+            engine.loadWorld(data);
+          }
+          get().notify(`Restored world "${data.metadata.name}"!`);
+          return;
+        }
+      }
+      void get().saveCurrentWorld();
+    } catch (err) {
+      console.error('Error during auto-load of world:', err);
+    }
   },
 }));

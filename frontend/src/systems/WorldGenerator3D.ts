@@ -18,7 +18,7 @@ export class WorldGenerator3D {
   }
 
   public getBlockKey(x: number, y: number, z: number): string {
-    return `${Math.floor(x)},${Math.floor(y)},${Math.floor(z)}`;
+    return `${Math.round(x)},${Math.round(y)},${Math.round(z)}`;
   }
 
   public getBlock(x: number, y: number, z: number): BlockType | null {

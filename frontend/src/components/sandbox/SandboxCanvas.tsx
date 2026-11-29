@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { GameEngine3D } from '../../systems/GameEngine3D';
+import { useSandboxStore } from '../../hooks/useSandboxStore';
 
 export function SandboxCanvas() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -9,6 +10,8 @@ export function SandboxCanvas() {
     if (!el) return;
 
     const engine = new GameEngine3D(el);
+    void useSandboxStore.getState().initWorld(engine);
+
     let animId: number;
     let lastTime = performance.now();
 
