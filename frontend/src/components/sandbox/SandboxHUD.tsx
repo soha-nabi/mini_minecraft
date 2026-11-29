@@ -737,22 +737,12 @@ export function SandboxHUD() {
         <div className="pointer-events-auto fixed bottom-32 sm:bottom-24 left-1/2 -translate-x-1/2 w-full max-w-[92vw] sm:max-w-md rounded-2xl border-2 border-emerald-500/40 bg-slate-950/95 p-4 backdrop-blur-md shadow-2xl z-40">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              {activeDialogue.inhabitant.avatar ? (
-                <div className="h-12 w-12 rounded-xl bg-slate-900 border border-amber-500/40 p-1 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
-                  <img
-                    src={activeDialogue.inhabitant.avatar}
-                    alt={activeDialogue.inhabitant.name}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              ) : (
-                <div
-                  className="h-10 w-10 rounded-xl flex items-center justify-center font-bold text-slate-950 shrink-0"
-                  style={{ backgroundColor: activeDialogue.inhabitant.color }}
-                >
-                  {activeDialogue.inhabitant.name.charAt(0)}
-                </div>
-              )}
+              <div
+                className="h-10 w-10 rounded-xl flex items-center justify-center font-bold text-slate-950 shrink-0"
+                style={{ backgroundColor: activeDialogue.inhabitant.color }}
+              >
+                {activeDialogue.inhabitant.name.charAt(0)}
+              </div>
               <div>
                 <h3 className="text-sm font-bold text-emerald-300">
                   {activeDialogue.inhabitant.name} ({activeDialogue.inhabitant.role})

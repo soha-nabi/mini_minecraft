@@ -273,214 +273,28 @@ export class GameEngine3D {
     for (const inh of inhabitants) {
       const group = new THREE.Group();
 
-      if (inh.name === 'Soha') {
-        // -------------------------------------------------------------
-        // SOHA: CUSTOM 3D MINECRAFT CHARACTER MODEL
-        // -------------------------------------------------------------
-        const skinColor = 0xf8cfb2;
-        const hairColor = 0x241a14;
-        const tunicColor = 0xea771d;
-        const jeansColor = 0x47789e;
-        const whiteGlassesColor = 0xf8fafc;
-        const lensColor = 0xe0f2fe;
+      // Head
+      const headGeo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+      const headMat = new THREE.MeshLambertMaterial({ color: 0xffd1b3 });
+      const head = new THREE.Mesh(headGeo, headMat);
+      head.position.y = 1.45;
+      group.add(head);
 
-        // 1. Head
-        const headMat = new THREE.MeshLambertMaterial({ color: skinColor });
-        const head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), headMat);
-        head.position.y = 1.45;
-        group.add(head);
+      // Body / Tunic
+      const bodyGeo = new THREE.BoxGeometry(0.6, 0.75, 0.35);
+      const bodyMat = new THREE.MeshLambertMaterial({ color: inh.color });
+      const body = new THREE.Mesh(bodyGeo, bodyMat);
+      body.position.y = 0.85;
+      group.add(body);
 
-        // Facial Features: Eyes & Smile
-        const eyeMat = new THREE.MeshBasicMaterial({ color: 0x18181b });
-        const eyeShineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const blushMat = new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.7 });
-
-        // Left Eye
-        const leftEye = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.01), eyeMat);
-        leftEye.position.set(-0.11, 1.47, 0.255);
-        const leftShine = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.015), eyeShineMat);
-        leftShine.position.set(-0.12, 1.49, 0.257);
-        group.add(leftEye, leftShine);
-
-        // Right Eye
-        const rightEye = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.01), eyeMat);
-        rightEye.position.set(0.11, 1.47, 0.255);
-        const rightShine = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.015), eyeShineMat);
-        rightShine.position.set(0.1, 1.49, 0.257);
-        group.add(rightEye, rightShine);
-
-        // Cheeks Blush
-        const leftBlush = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.04, 0.01), blushMat);
-        leftBlush.position.set(-0.15, 1.38, 0.255);
-        const rightBlush = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.04, 0.01), blushMat);
-        rightBlush.position.set(0.15, 1.38, 0.255);
-        group.add(leftBlush, rightBlush);
-
-        // Smile
-        const mouthMat = new THREE.MeshBasicMaterial({ color: 0xb45309 });
-        const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.025, 0.01), mouthMat);
-        mouth.position.set(0, 1.33, 0.255);
-        group.add(mouth);
-
-        // 2. Signature Square White-Rimmed Glasses
-        const frameMat = new THREE.MeshBasicMaterial({ color: whiteGlassesColor });
-        const lensMat = new THREE.MeshBasicMaterial({ color: lensColor, transparent: true, opacity: 0.45 });
-
-        // Left Glass Frame + Lens
-        const leftFrame = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.02), frameMat);
-        leftFrame.position.set(-0.11, 1.47, 0.265);
-        const leftLens = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.025), lensMat);
-        leftLens.position.set(-0.11, 1.47, 0.266);
-        group.add(leftFrame, leftLens);
-
-        // Right Glass Frame + Lens
-        const rightFrame = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.02), frameMat);
-        rightFrame.position.set(0.11, 1.47, 0.265);
-        const rightLens = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.025), lensMat);
-        rightLens.position.set(0.11, 1.47, 0.266);
-        group.add(rightFrame, rightLens);
-
-        // Glasses Nose Bridge & Temples
-        const noseBridge = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.025, 0.02), frameMat);
-        noseBridge.position.set(0, 1.48, 0.265);
-        const leftTemple = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.25), frameMat);
-        leftTemple.position.set(-0.21, 1.48, 0.14);
-        const rightTemple = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.25), frameMat);
-        rightTemple.position.set(0.21, 1.48, 0.14);
-        group.add(noseBridge, leftTemple, rightTemple);
-
-        // 3. Voluminous Dark Hair & Flowing Side Locks
-        const hairMat = new THREE.MeshLambertMaterial({ color: hairColor });
-
-        // Top hair crown
-        const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.16, 0.56), hairMat);
-        hairTop.position.set(0, 1.68, 0.01);
-        group.add(hairTop);
-
-        // Left hair lock draped over shoulder
-        const leftHairLock = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.72, 0.44), hairMat);
-        leftHairLock.position.set(-0.24, 1.34, 0.06);
-        group.add(leftHairLock);
-
-        // Right hair lock draped over shoulder
-        const rightHairLock = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.72, 0.44), hairMat);
-        rightHairLock.position.set(0.24, 1.34, 0.06);
-        group.add(rightHairLock);
-
-        // Back cascading hair
-        const backHair = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.78, 0.14), hairMat);
-        backHair.position.set(0, 1.32, -0.22);
-        group.add(backHair);
-
-        // 4. Marigold Orange Embroidered Tunic / Blouse
-        const tunicMat = new THREE.MeshLambertMaterial({ color: tunicColor });
-        const body = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.74, 0.34), tunicMat);
-        body.position.y = 0.86;
-        group.add(body);
-
-        // V-neckline & Necklace
-        const chestSkinMat = new THREE.MeshLambertMaterial({ color: skinColor });
-        const chestSkin = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.01), chestSkinMat);
-        chestSkin.position.set(0, 1.15, 0.175);
-        const necklaceMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0 });
-        const necklace = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.015), necklaceMat);
-        necklace.position.set(0, 1.11, 0.18);
-        group.add(chestSkin, necklace);
-
-        // Floral Embroidery details on orange blouse
-        const daisyWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const daisyGoldMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
-        const daisyLeafMat = new THREE.MeshBasicMaterial({ color: 0x65a30d });
-
-        // Left daisy flower motif
-        const leftDaisy = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.01), daisyWhiteMat);
-        leftDaisy.position.set(-0.13, 1.02, 0.175);
-        const leftDaisyCenter = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.012), daisyGoldMat);
-        leftDaisyCenter.position.set(-0.13, 1.02, 0.176);
-        group.add(leftDaisy, leftDaisyCenter);
-
-        // Right daisy flower motif
-        const rightDaisy = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.01), daisyWhiteMat);
-        rightDaisy.position.set(0.13, 1.02, 0.175);
-        const rightDaisyCenter = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.012), daisyGoldMat);
-        rightDaisyCenter.position.set(0.13, 1.02, 0.176);
-        group.add(rightDaisy, rightDaisyCenter);
-
-        // Embroidery green leaves
-        const embLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.08, 0.01), daisyLeafMat);
-        embLeaf.position.set(0, 0.94, 0.175);
-        group.add(embLeaf);
-
-        // Bell Sleeves & Folded Arms with Bracelets
-        const armMat = new THREE.MeshLambertMaterial({ color: tunicColor });
-        const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.62, 0.2), armMat);
-        leftArm.position.set(-0.35, 0.88, 0.02);
-        leftArm.rotation.z = -0.08;
-        const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.62, 0.2), armMat);
-        rightArm.position.set(0.35, 0.88, 0.02);
-        rightArm.rotation.z = 0.08;
-        group.add(leftArm, rightArm);
-
-        // Forearms & Hands folded in front
-        const handGeo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
-        const leftHand = new THREE.Mesh(handGeo, headMat);
-        leftHand.position.set(-0.06, 0.62, 0.18);
-        const rightHand = new THREE.Mesh(handGeo, headMat);
-        rightHand.position.set(0.06, 0.62, 0.18);
-        group.add(leftHand, rightHand);
-
-        // Bracelets (black on right, silver on left)
-        const blackBracelet = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.04, 0.18), eyeMat);
-        blackBracelet.position.set(-0.1, 0.66, 0.18);
-        const silverBracelet = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.04, 0.18), necklaceMat);
-        silverBracelet.position.set(0.1, 0.66, 0.18);
-        group.add(blackBracelet, silverBracelet);
-
-        // 5. Light Blue Denim Jeans & Casual Shoes
-        const jeansMat = new THREE.MeshLambertMaterial({ color: jeansColor });
-        const shoeMat = new THREE.MeshLambertMaterial({ color: 0x292524 });
-
-        // Left leg
-        const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.52, 0.24), jeansMat);
-        leftLeg.position.set(-0.14, 0.28, 0);
-        const leftShoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.1, 0.28), shoeMat);
-        leftShoe.position.set(-0.14, 0.05, 0.02);
-        group.add(leftLeg, leftShoe);
-
-        // Right leg
-        const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.52, 0.24), jeansMat);
-        rightLeg.position.set(0.14, 0.28, 0);
-        const rightShoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.1, 0.28), shoeMat);
-        rightShoe.position.set(0.14, 0.05, 0.02);
-        group.add(rightLeg, rightShoe);
-
-        // Face towards island spawn
-        group.rotation.y = -Math.PI * 0.7;
-      } else {
-        // Standard Inhabitant
-        // Head
-        const headGeo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
-        const headMat = new THREE.MeshLambertMaterial({ color: 0xffd1b3 });
-        const head = new THREE.Mesh(headGeo, headMat);
-        head.position.y = 1.45;
-        group.add(head);
-
-        // Body / Tunic
-        const bodyGeo = new THREE.BoxGeometry(0.6, 0.75, 0.35);
-        const bodyMat = new THREE.MeshLambertMaterial({ color: inh.color });
-        const body = new THREE.Mesh(bodyGeo, bodyMat);
-        body.position.y = 0.85;
-        group.add(body);
-
-        // Legs
-        const legGeo = new THREE.BoxGeometry(0.24, 0.55, 0.24);
-        const legMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
-        const leftLeg = new THREE.Mesh(legGeo, legMat);
-        leftLeg.position.set(-0.15, 0.28, 0);
-        const rightLeg = new THREE.Mesh(legGeo, legMat);
-        rightLeg.position.set(0.15, 0.28, 0);
-        group.add(leftLeg, rightLeg);
-      }
+      // Legs
+      const legGeo = new THREE.BoxGeometry(0.24, 0.55, 0.24);
+      const legMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
+      const leftLeg = new THREE.Mesh(legGeo, legMat);
+      leftLeg.position.set(-0.15, 0.28, 0);
+      const rightLeg = new THREE.Mesh(legGeo, legMat);
+      rightLeg.position.set(0.15, 0.28, 0);
+      group.add(leftLeg, rightLeg);
 
       const groundY = this.world.getHighestY(inh.x, inh.z) + 0.5;
       group.position.set(inh.x, groundY, inh.z);

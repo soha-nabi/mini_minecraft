@@ -121,15 +121,7 @@ export class WorldGenerator3D {
       }
     }
 
-    // Plant Soha's Garden (flowering crop & garden bushes)
-    const gardenY = this.getHighestY(3, 3);
-    if (gardenY > 0) {
-      this.setBlock(4, gardenY, 4, 'farmland');
-      this.setBlock(4, gardenY + 1, 4, 'wheat_crop_2');
-      this.setBlock(5, gardenY + 1, 3, 'leaves');
-      this.setBlock(2, gardenY + 1, 4, 'leaves');
-      this.setBlock(5, gardenY + 2, 3, 'torch');
-    }
+
   }
 
   public getHighestY(x: number, z: number): number {
