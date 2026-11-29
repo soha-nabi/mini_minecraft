@@ -420,6 +420,23 @@ export const useSandboxStore = create<SandboxStore>((set, get) => ({
 
   inhabitants: [
     {
+      id: 0,
+      name: 'Soha',
+      role: 'Master Architect & Botanist',
+      x: 3,
+      y: 2,
+      z: 3,
+      targetX: 3,
+      targetZ: 3,
+      hunger: 10,
+      mood: 'Joyful',
+      dialogue: 'Hi! Welcome to my Minecraft island! I love crafting floral gardens, cozy cabins, and towering shelters. Take some building supplies and let us build together!',
+      relationship: 60,
+      inventory: { wood_plank: 24, torch: 8, apple: 4, wheat_seeds: 6 },
+      color: '#ea580c',
+      avatar: '/assets/characters/soha.svg',
+    },
+    {
       id: 1,
       name: 'Alden',
       role: 'Master Builder',

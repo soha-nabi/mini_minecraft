@@ -30,33 +30,33 @@ export function App() {
   return (
     <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-[#0e1621] text-slate-100 select-none">
       {/* Mode Switcher Pill */}
-      <div className="pointer-events-auto fixed top-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/90 p-1 shadow-2xl backdrop-blur-md">
-        <div className="flex items-center gap-1 pl-2 pr-1.5 border-r border-slate-800">
-          <span className="font-mono text-[11px] font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-emerald-400 to-teal-300 uppercase">
+      <div className="pointer-events-auto fixed top-2 sm:top-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full border border-slate-700/80 bg-slate-950/90 p-1 shadow-2xl backdrop-blur-md max-w-[96vw]">
+        <div className="flex items-center gap-1 pl-2 pr-1.5 border-r border-slate-800 shrink-0">
+          <span className="font-mono text-[10px] sm:text-[11px] font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-emerald-400 to-teal-300 uppercase">
             SOHA
           </span>
         </div>
         <button
           onClick={() => setMode('3d_survival')}
-          className={`flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition cursor-pointer ${
+          className={`flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs font-bold transition cursor-pointer whitespace-nowrap ${
             mode === '3d_survival'
               ? 'bg-gradient-to-r from-emerald-500 to-amber-500 text-slate-950 shadow'
               : 'text-slate-400 hover:text-white'
           }`}
         >
           <Box className="h-3.5 w-3.5" />
-          3D Survival (Minecraft)
+          <span>3D Survival<span className="hidden sm:inline"> (Minecraft)</span></span>
         </button>
         <button
           onClick={() => setMode('2d_isometric')}
-          className={`flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition cursor-pointer ${
+          className={`flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs font-bold transition cursor-pointer whitespace-nowrap ${
             mode === '2d_isometric'
               ? 'bg-sky-500 text-slate-950 shadow'
               : 'text-slate-400 hover:text-white'
           }`}
         >
           <Globe className="h-3.5 w-3.5" />
-          2D Isometric Civ
+          <span>2D <span className="hidden sm:inline">Isometric </span>Civ</span>
         </button>
       </div>
 
@@ -92,7 +92,7 @@ export function App() {
               </div>
             )}
 
-            <aside className="pointer-events-none absolute top-3 right-3 bottom-3 z-20 flex w-80 flex-col gap-3">
+            <aside className="pointer-events-none absolute top-14 sm:top-3 right-3 bottom-3 z-20 hidden md:flex w-80 flex-col gap-3">
               <InspectorPanel />
               <EventLogPanel />
             </aside>

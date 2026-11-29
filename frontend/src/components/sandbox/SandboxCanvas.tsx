@@ -32,5 +32,5 @@ export function SandboxCanvas() {
     };
   }, []);
 
-  return <div ref={containerRef} className="absolute inset-0 w-full h-full cursor-crosshair" />;
+  return <div ref={containerRef} className="absolute inset-0 w-full h-full cursor-crosshair touch-none select-none" />;
 }

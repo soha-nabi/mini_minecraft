@@ -103,6 +103,7 @@ export interface AIInhabitant3D {
   relationship: number; // -100 to 100 with player
   inventory: Partial<Record<ItemType, number>>;
   color: string;
+  avatar?: string;
 }
 
 export interface HostileCreature3D {
